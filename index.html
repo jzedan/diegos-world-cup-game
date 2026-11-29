@@ -849,11 +849,11 @@
     <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Liga de Naciones UEFA 🛡️</h2>
     <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl mx-auto">
       Las <b class="text-indigo-300">54 selecciones de Europa</b> juegan en 4 ligas: la <b>A</b> (las mejores), la <b>B</b>, la <b>C</b> y la <b>D</b>.
-      Ya se jugaron <b class="text-emerald-300">4 de las 6 jornadas</b> (septiembre y octubre). Las últimas 2 se juegan del
-      <b class="text-yellow-300">12 al 17 de noviembre</b> — <b>¡tú pones cuántos goles mete cada equipo!</b>
-      Las tablas cambian con tus resultados, y abajo ves qué pasa después. 👇
+      La <b class="text-emerald-300">fase de liga ya terminó</b> (septiembre a noviembre de 2026): aquí están <b>todos los resultados de verdad</b>
+      y las tablas finales. Abajo está el <b class="text-yellow-300">sorteo de verdad</b> de Cuartos y play-offs, y <b>tú escoges quién gana</b>
+      hasta la final. 👇
     </p>
-    <p class="text-xs text-slate-400 mt-2">Toca <b>+</b> y <b>−</b> para poner los goles. Horarios en hora MX.</p>
+    <p class="text-xs text-slate-400 mt-2">Horarios en hora MX.</p>
   </div>
 </section>
 
@@ -865,10 +865,6 @@
     <button id="nlbtn-D" data-nlleague="D" class="tab-btn text-sm px-4 py-2 rounded-2xl bg-slate-700/40 hover:bg-slate-700/60 border border-slate-500/30 text-slate-200">🏅 Liga D</button>
   </div>
   <p id="nl-league-info" class="text-sm text-slate-300 text-center max-w-3xl mx-auto mt-3"></p>
-  <div class="flex items-center justify-center gap-2 flex-wrap mt-3">
-    <button id="nl-random" class="text-xs px-4 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-indigo-100">🎲 Rellenar lo que falta al azar</button>
-    <button id="nl-clear" class="text-xs px-4 py-2 rounded-xl bg-slate-700/40 hover:bg-slate-700/60 border border-slate-500/30 text-slate-200">↺ Borrar mis resultados de esta liga</button>
-  </div>
   <p id="nl-missing" class="text-xs text-slate-400 text-center mt-2"></p>
   <div class="flex items-center justify-center gap-3 flex-wrap mt-2 text-[10px] text-slate-400">
     <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Cuartos de final</span>
@@ -895,19 +891,17 @@
 <section class="max-w-5xl mx-auto px-4 pt-6 pb-2">
   <div class="text-center mb-2">
     <div class="text-xs uppercase tracking-[0.3em] text-yellow-300/80">La siguiente fase · 2027</div>
-    <h3 class="text-xl sm:text-2xl font-black text-white mt-1">Cuartos de final y Final Four 🏆</h3>
+    <h3 class="text-xl sm:text-2xl font-black text-white mt-1">Escoge tu Liga de Naciones: Cuartos y Final Four 🏆</h3>
     <p class="text-sm text-slate-300 mt-2 max-w-2xl mx-auto">
-      Solo para la <b class="text-emerald-300">Liga A</b>. Cada 1.º de grupo juega contra un 2.º de <b>otro grupo</b>,
-      ida y vuelta en <b>marzo de 2027</b> (el 1.º juega la vuelta en casa). Los 4 ganadores van al
-      <b class="text-yellow-300">Final Four</b> en <b>junio de 2027</b>: semifinales, 3.er lugar y la gran final.
-      Los equipos salen de las tablas de arriba — si cambias resultados, cambian aquí también. Toca quién pasa. 👆
+      Solo para la <b class="text-emerald-300">Liga A</b>. Este es el <b class="text-yellow-300">sorteo de verdad</b> (20 de noviembre de 2026):
+      cada 1.º de grupo juega contra un 2.º de otro grupo, <b>ida y vuelta</b> del <b>25 al 30 de marzo de 2027</b> (el 1.º juega la vuelta en casa).
+      Esos partidos todavía no se juegan, así que <b>tú escoges quién pasa</b>. 👆
     </p>
-    <p class="text-[11px] text-slate-500 mt-2 max-w-2xl mx-auto">
-      El sorteo de verdad todavía no se hace (será después de noviembre), así que aquí hacemos uno de práctica que sigue las mismas reglas.
+    <p class="text-sm text-slate-300 mt-2 max-w-2xl mx-auto">
+      <b>El camino a la final:</b> el ganador de <b>España–Francia</b> juega la Semifinal 1 contra el de <b>Países Bajos–Portugal</b>,
+      y el de <b>Noruega–Inglaterra</b> la Semifinal 2 contra el de <b>Bélgica–Alemania</b>. El <b class="text-yellow-300">Final Four</b> es del
+      9 al 13 de junio de 2027 en <b>España o Francia</b> (el ganador de ese cuarto de final será la sede).
     </p>
-  </div>
-  <div class="flex items-center justify-center mt-3">
-    <button id="nl-redraw" class="text-xs px-4 py-2 rounded-xl bg-slate-700/40 hover:bg-slate-700/60 border border-slate-500/30 text-slate-200">🎲 Sortear otra vez</button>
   </div>
 </section>
 
@@ -3381,10 +3375,10 @@ const NL_GROUPS = {
       ["2026-10-02","20:45","FRA","ITA",1,1,"Stade de France, Saint-Denis"],
       ["2026-10-05","20:45","FRA","BEL",4,1,"Stade de France, Saint-Denis"],
       ["2026-10-05","20:45","ITA","TUR",3,1,"Stadio Renato Dall'Ara, Bologna"],
-      ["2026-11-12","18:00","TUR","BEL",null,null,"Gürsel Aksel Stadium, İzmir"],
-      ["2026-11-12","20:45","ITA","FRA",null,null,"San Siro, Milan"],
-      ["2026-11-15","20:45","BEL","ITA",null,null,"King Baudouin Stadium, Brussels"],
-      ["2026-11-15","20:45","FRA","TUR",null,null,"Stade Atlantique, Bordeaux"]
+      ["2026-11-12","18:00","TUR","BEL",1,2,"Gürsel Aksel Stadium, İzmir"],
+      ["2026-11-12","20:45","ITA","FRA",3,1,"San Siro, Milan"],
+      ["2026-11-15","20:45","BEL","ITA",4,1,"King Baudouin Stadium, Brussels"],
+      ["2026-11-15","20:45","FRA","TUR",2,1,"Stade Atlantique, Bordeaux"]
     ]},
     { g:"2", order:["GER", "NED", "SRB", "GRE"], m:[
       ["2026-09-24","20:45","NED","GER",1,1,"Johan Cruyff Arena, Amsterdam"],
@@ -3395,10 +3389,10 @@ const NL_GROUPS = {
       ["2026-10-01","20:45","GRE","NED",2,2,"Toumba Stadium, Thessaloniki"],
       ["2026-10-04","20:45","GRE","GER",0,0,"Toumba Stadium, Thessaloniki"],
       ["2026-10-04","20:45","NED","SRB",2,1,"Philips Stadion, Eindhoven"],
-      ["2026-11-13","20:45","NED","GRE",null,null,"Johan Cruyff Arena, Amsterdam"],
-      ["2026-11-13","20:45","SRB","GER",null,null,"Rajko Mitić Stadium, Belgrade"],
-      ["2026-11-16","20:45","GER","NED",null,null,"Olympiastadion, Berlin"],
-      ["2026-11-16","20:45","GRE","SRB",null,null,"Panthessaliko Stadium, Volos"]
+      ["2026-11-13","20:45","NED","GRE",7,0,"Johan Cruyff Arena, Amsterdam"],
+      ["2026-11-13","20:45","SRB","GER",1,3,"Rajko Mitić Stadium, Belgrade"],
+      ["2026-11-16","20:45","GER","NED",5,0,"Olympiastadion, Berlin"],
+      ["2026-11-16","20:45","GRE","SRB",1,0,"Panthessaliko Stadium, Volos"]
     ]},
     { g:"3", order:["ESP", "CRO", "ENG", "CZE"], m:[
       ["2026-09-26","20:45","CZE","CRO",1,2,"Fortuna Arena, Prague"],
@@ -3409,10 +3403,10 @@ const NL_GROUPS = {
       ["2026-10-03","20:45","ESP","CZE",3,1,"Carlos Tartiere, Oviedo"],
       ["2026-10-06","20:45","CRO","ESP",1,2,"Stadion Poljud, Split"],
       ["2026-10-06","20:45","ENG","CZE",3,0,"Wembley Stadium, London"],
-      ["2026-11-12","20:45","CZE","ESP",null,null,"Stadion Letná, Prague"],
-      ["2026-11-12","20:45","ENG","CRO",null,null,"Wembley Stadium, London"],
-      ["2026-11-15","20:45","CRO","CZE",null,null,"Opus Arena, Osijek"],
-      ["2026-11-15","20:45","ESP","ENG",null,null,"Metropolitano Stadium, Madrid"]
+      ["2026-11-12","20:45","CZE","ESP",0,2,"Stadion Letná, Prague"],
+      ["2026-11-12","20:45","ENG","CRO",2,1,"Wembley Stadium, London"],
+      ["2026-11-15","20:45","CRO","CZE",2,1,"Opus Arena, Osijek"],
+      ["2026-11-15","20:45","ESP","ENG",2,3,"Metropolitano Stadium, Madrid"]
     ]},
     { g:"4", order:["POR", "DEN", "NOR", "WAL"], m:[
       ["2026-09-24","20:45","NOR","DEN",3,2,"Ullevaal Stadion, Oslo"],
@@ -3423,10 +3417,10 @@ const NL_GROUPS = {
       ["2026-10-01","20:45","WAL","NOR",2,1,"Cardiff City Stadium, Cardiff"],
       ["2026-10-04","20:45","POR","NOR",2,1,"Estádio do Dragão, Porto"],
       ["2026-10-04","20:45","WAL","DEN",0,1,"Cardiff City Stadium, Cardiff"],
-      ["2026-11-14","18:00","NOR","WAL",null,null,"Ullevaal Stadion, Oslo"],
-      ["2026-11-14","20:45","POR","DEN",null,null,"Estádio Municipal, Braga"],
-      ["2026-11-17","20:45","DEN","NOR",null,null,"Parken Stadium, Copenhagen"],
-      ["2026-11-17","20:45","WAL","POR",null,null,"Cardiff City Stadium, Cardiff"]
+      ["2026-11-14","18:00","NOR","WAL",3,1,"Ullevaal Stadion, Oslo"],
+      ["2026-11-14","20:45","POR","DEN",1,4,"Estádio Municipal, Braga"],
+      ["2026-11-17","20:45","DEN","NOR",2,3,"Parken Stadium, Copenhagen"],
+      ["2026-11-17","20:45","WAL","POR",2,3,"Cardiff City Stadium, Cardiff"]
     ]},
   ],
   B: [
@@ -3439,10 +3433,10 @@ const NL_GROUPS = {
       ["2026-10-03","20:45","SUI","SVN",2,1,"Thermoplan Arena, Lucerne"],
       ["2026-10-06","20:45","SCO","SVN",1,2,"Hampden Park, Glasgow"],
       ["2026-10-06","20:45","SUI","MKD",3,0,"Thermoplan Arena, Lucerne"],
-      ["2026-11-13","20:45","SCO","MKD",null,null,"Hampden Park, Glasgow"],
-      ["2026-11-13","20:45","SVN","SUI",null,null,"Stožice Stadium, Ljubljana"],
-      ["2026-11-16","20:45","MKD","SVN",null,null,"Toše Proeski Arena, Skopje"],
-      ["2026-11-16","20:45","SUI","SCO",null,null,"Sitterstadion, St. Gallen"]
+      ["2026-11-13","20:45","SCO","MKD",2,1,"Hampden Park, Glasgow"],
+      ["2026-11-13","20:45","SVN","SUI",0,0,"Stožice Stadium, Ljubljana"],
+      ["2026-11-16","20:45","MKD","SVN",0,3,"Toše Proeski Arena, Skopje"],
+      ["2026-11-16","20:45","SUI","SCO",4,0,"Sitterstadion, St. Gallen"]
     ]},
     { g:"2", order:["HUN", "UKR", "GEO", "NIR"], m:[
       ["2026-09-25","18:00","GEO","NIR",0,1,"Boris Paichadze Dinamo Arena, Tbilisi"],
@@ -3453,10 +3447,10 @@ const NL_GROUPS = {
       ["2026-10-02","20:45","UKR","NIR",0,3,"Anton Malatinský Stadium, Trnava (Slovakia)"],
       ["2026-10-05","20:45","NIR","GEO",0,0,"Windsor Park, Belfast"],
       ["2026-10-05","20:45","UKR","HUN",1,2,"Anton Malatinský Stadium, Trnava (Slovakia)"],
-      ["2026-11-14","18:00","GEO","HUN",null,null,"Boris Paichadze Dinamo Arena, Tbilisi"],
-      ["2026-11-14","20:45","NIR","UKR",null,null,"Windsor Park, Belfast"],
-      ["2026-11-17","20:45","HUN","NIR",null,null,"Puskás Aréna, Budapest"],
-      ["2026-11-17","20:45","UKR","GEO",null,null,"Anton Malatinský Stadium, Trnava (Slovakia)"]
+      ["2026-11-14","18:00","GEO","HUN",0,2,"Boris Paichadze Dinamo Arena, Tbilisi"],
+      ["2026-11-14","20:45","NIR","UKR",1,0,"Windsor Park, Belfast"],
+      ["2026-11-17","20:45","HUN","NIR",1,1,"Puskás Aréna, Budapest"],
+      ["2026-11-17","20:45","UKR","GEO",1,0,"Anton Malatinský Stadium, Trnava (Slovakia)"]
     ]},
     { g:"3", order:["ISR", "AUT", "IRL", "KOS"], m:[
       ["2026-09-24","20:45","AUT","ISR",3,1,"Raiffeisen Arena, Linz"],
@@ -3467,10 +3461,10 @@ const NL_GROUPS = {
       ["2026-10-01","20:45","IRL","AUT",2,2,"Aviva Stadium, Dublin"],
       ["2026-10-04","18:00","KOS","AUT",1,1,"Fadil Vokrri Stadium, Pristina"],
       ["2026-10-04","20:45","IRL","ISR",1,1,"TSC Arena, Bačka Topola (Serbia)"],
-      ["2026-11-14","15:00","KOS","ISR",null,null,"Fadil Vokrri Stadium, Pristina"],
-      ["2026-11-14","20:45","AUT","IRL",null,null,"Raiffeisen Arena, Linz"],
-      ["2026-11-17","20:45","ISR","AUT",null,null,"Nagyerdei Stadion, Debrecen (Hungary)"],
-      ["2026-11-17","20:45","IRL","KOS",null,null,"Aviva Stadium, Dublin"]
+      ["2026-11-14","15:00","KOS","ISR",0,0,"Fadil Vokrri Stadium, Pristina"],
+      ["2026-11-14","20:45","AUT","IRL",1,0,"Raiffeisen Arena, Linz"],
+      ["2026-11-17","20:45","ISR","AUT",1,1,"Nagyerdei Stadion, Debrecen (Hungary)"],
+      ["2026-11-17","20:45","IRL","KOS",3,0,"Aviva Stadium, Dublin"]
     ]},
     { g:"4", order:["POL", "BIH", "ROU", "SWE"], m:[
       ["2026-09-25","20:45","POL","BIH",0,0,"Stadion Narodowy, Warsaw"],
@@ -3481,10 +3475,10 @@ const NL_GROUPS = {
       ["2026-10-02","20:45","POL","ROU",6,0,"Stadion Narodowy, Warsaw"],
       ["2026-10-05","20:45","BIH","POL",1,0,"Bilino Polje Stadium, Zenica"],
       ["2026-10-05","20:45","ROU","SWE",0,1,"Arena Națională, Bucharest"],
-      ["2026-11-14","20:45","ROU","POL",null,null,"Arena Națională, Bucharest"],
-      ["2026-11-14","20:45","SWE","BIH",null,null,"Nationalarenan, Solna"],
-      ["2026-11-17","20:45","BIH","ROU",null,null,"Bilino Polje Stadium, Zenica"],
-      ["2026-11-17","20:45","POL","SWE",null,null,"Wrocław Stadium, Wrocław"]
+      ["2026-11-14","20:45","ROU","POL",2,1,"Arena Națională, Bucharest"],
+      ["2026-11-14","20:45","SWE","BIH",3,2,"Nationalarenan, Solna"],
+      ["2026-11-17","20:45","BIH","ROU",2,1,"Bilino Polje Stadium, Zenica"],
+      ["2026-11-17","20:45","POL","SWE",1,1,"Wrocław Stadium, Wrocław"]
     ]},
   ],
   C: [
@@ -3497,10 +3491,10 @@ const NL_GROUPS = {
       ["2026-10-03","18:00","BLR","SMR",4,0,"Illovszky Rudolf Stadion, Budapest (Hungary)"],
       ["2026-10-06","20:45","ALB","SMR",2,1,"Arena Kombëtare, Tirana"],
       ["2026-10-06","20:45","BLR","FIN",1,0,"Illovszky Rudolf Stadion, Budapest (Hungary)"],
-      ["2026-11-12","20:45","ALB","FIN",null,null,"Arena Kombëtare, Tirana"],
-      ["2026-11-12","20:45","SMR","BLR",null,null,"San Marino Stadium, Serravalle"],
-      ["2026-11-15","18:00","BLR","ALB",null,null,"Illovszky Rudolf Stadion, Budapest (Hungary)"],
-      ["2026-11-15","18:00","FIN","SMR",null,null,"Töölö Football Stadium, Helsinki"]
+      ["2026-11-12","20:45","ALB","FIN",2,0,"Arena Kombëtare, Tirana"],
+      ["2026-11-12","20:45","SMR","BLR",0,2,"San Marino Stadium, Serravalle"],
+      ["2026-11-15","18:00","BLR","ALB",0,2,"Illovszky Rudolf Stadion, Budapest (Hungary)"],
+      ["2026-11-15","18:00","FIN","SMR",7,2,"Töölö Football Stadium, Helsinki"]
     ]},
     { g:"2", order:["MNE", "ARM", "CYP", "LVA"], m:[
       ["2026-09-25","18:00","ARM","LVA",2,0,"Vazgen Sargsyan Republican Stadium, Yerevan"],
@@ -3511,10 +3505,10 @@ const NL_GROUPS = {
       ["2026-10-02","18:00","LVA","MNE",1,2,"Skonto Stadium, Riga"],
       ["2026-10-05","18:00","CYP","LVA",2,1,"GSP Stadium, Nicosia"],
       ["2026-10-05","20:45","MNE","ARM",0,0,"Podgorica City Stadium, Podgorica"],
-      ["2026-11-12","18:00","ARM","CYP",null,null,"Vazgen Sargsyan Republican Stadium, Yerevan"],
-      ["2026-11-12","20:45","MNE","LVA",null,null,"Podgorica City Stadium, Podgorica"],
-      ["2026-11-15","15:00","CYP","MNE",null,null,"Alphamega Stadium, Limassol"],
-      ["2026-11-15","15:00","LVA","ARM",null,null,"Skonto Stadium, Riga"]
+      ["2026-11-12","18:00","ARM","CYP",1,1,"Vazgen Sargsyan Republican Stadium, Yerevan"],
+      ["2026-11-12","20:45","MNE","LVA",2,1,"Podgorica City Stadium, Podgorica"],
+      ["2026-11-15","15:00","CYP","MNE",1,4,"Alphamega Stadium, Limassol"],
+      ["2026-11-15","15:00","LVA","ARM",0,0,"Skonto Stadium, Riga"]
     ]},
     { g:"3", order:["KAZ", "SVK", "FRO", "MDA"], m:[
       ["2026-09-26","18:00","FRO","KAZ",1,1,"Tórsvøllur, Tórshavn"],
@@ -3525,10 +3519,10 @@ const NL_GROUPS = {
       ["2026-10-02","20:45","FRO","SVK",1,1,"Tórsvøllur, Tórshavn"],
       ["2026-10-06","16:00","KAZ","FRO",2,2,"Astana Arena, Astana"],
       ["2026-10-06","20:45","MDA","SVK",0,4,"Zimbru Stadium, Chișinău"],
-      ["2026-11-13","18:00","MDA","KAZ",null,null,"Zimbru Stadium, Chișinău"],
-      ["2026-11-13","20:45","SVK","FRO",null,null,"Košická futbalová aréna, Košice"],
-      ["2026-11-16","16:00","FRO","MDA",null,null,"Tórsvøllur, Tórshavn"],
-      ["2026-11-16","16:00","KAZ","SVK",null,null,"Astana Arena, Astana"]
+      ["2026-11-13","18:00","MDA","KAZ",2,1,"Zimbru Stadium, Chișinău"],
+      ["2026-11-13","20:45","SVK","FRO",2,2,"Košická futbalová aréna, Košice"],
+      ["2026-11-16","16:00","FRO","MDA",1,0,"Tórsvøllur, Tórshavn"],
+      ["2026-11-16","16:00","KAZ","SVK",2,2,"Astana Arena, Astana"]
     ]},
     { g:"4", order:["ISL", "BUL", "EST", "LUX"], m:[
       ["2026-09-26","18:00","BUL","LUX",1,2,"Hristo Botev Stadium, Plovdiv"],
@@ -3539,10 +3533,10 @@ const NL_GROUPS = {
       ["2026-10-03","18:00","ISL","BUL",3,0,"Laugardalsvöllur, Reykjavík"],
       ["2026-10-06","20:45","EST","ISL",0,0,"Lilleküla Stadium, Tallinn"],
       ["2026-10-06","20:45","LUX","BUL",0,2,"Stade de Luxembourg, Luxembourg City"],
-      ["2026-11-13","20:45","BUL","ISL",null,null,"Hristo Botev Stadium, Plovdiv"],
-      ["2026-11-13","20:45","LUX","EST",null,null,"Stade de Luxembourg, Luxembourg City"],
-      ["2026-11-16","18:00","EST","BUL",null,null,"Lilleküla Stadium, Tallinn"],
-      ["2026-11-16","18:00","ISL","LUX",null,null,"Laugardalsvöllur, Reykjavík"]
+      ["2026-11-13","20:45","BUL","ISL",0,5,"Hristo Botev Stadium, Plovdiv"],
+      ["2026-11-13","20:45","LUX","EST",0,1,"Stade de Luxembourg, Luxembourg City"],
+      ["2026-11-16","18:00","EST","BUL",2,1,"Lilleküla Stadium, Tallinn"],
+      ["2026-11-16","18:00","ISL","LUX",3,0,"Laugardalsvöllur, Reykjavík"]
     ]},
   ],
   D: [
@@ -3551,16 +3545,16 @@ const NL_GROUPS = {
       ["2026-09-27","18:00","GIB","AND",0,0,"Europa Sports Park, Gibraltar"],
       ["2026-10-01","20:45","MLT","GIB",1,1,"National Stadium, Ta' Qali"],
       ["2026-10-04","18:00","MLT","AND",1,0,"National Stadium, Ta' Qali"],
-      ["2026-11-13","20:45","AND","GIB",null,null,"Estadi de la FAF, Encamp"],
-      ["2026-11-16","20:45","GIB","MLT",null,null,"Europa Sports Park, Gibraltar"]
+      ["2026-11-13","20:45","AND","GIB",2,0,"Estadi de la FAF, Encamp"],
+      ["2026-11-16","20:45","GIB","MLT",1,1,"Europa Sports Park, Gibraltar"]
     ]},
     { g:"2", order:["LTU", "AZE", "LIE"], m:[
       ["2026-09-24","20:45","LIE","LTU",0,2,"Rheinpark Stadion, Vaduz"],
       ["2026-09-27","15:00","LTU","AZE",1,1,"Darius and Girėnas Stadium, Kaunas"],
       ["2026-10-01","18:00","AZE","LIE",0,0,"Tofiq Bahramov Republican Stadium, Baku"],
       ["2026-10-04","15:00","AZE","LTU",1,0,"Neftçi Arena, Baku"],
-      ["2026-11-13","20:45","LIE","AZE",null,null,"Rheinpark Stadion, Vaduz"],
-      ["2026-11-16","18:00","LTU","LIE",null,null,"Darius and Girėnas Stadium, Kaunas"]
+      ["2026-11-13","20:45","LIE","AZE",0,1,"Rheinpark Stadion, Vaduz"],
+      ["2026-11-16","18:00","LTU","LIE",2,1,"Darius and Girėnas Stadium, Kaunas"]
     ]},
   ],
 };
@@ -3842,26 +3836,13 @@ function renderNlLeague() {
   const miss = nlMissing(L);
   document.getElementById("nl-missing").innerHTML = miss
     ? `Faltan <b class="text-yellow-300">${miss}</b> partidos de la Liga ${L} por elegir. Las tablas cambian con cada resultado que pongas.`
-    : `<b class="text-emerald-300">¡Liga ${L} completa!</b> Así terminaría la fase de liga con tus resultados.`;
+    : `<b class="text-emerald-300">¡Liga ${L} terminada!</b> Estas son las tablas finales de verdad.`;
   document.getElementById("nl-next-title").textContent = "¿Qué pasa después en la Liga " + L + "?";
   document.getElementById("nl-next").innerHTML = nlNextHtml(L, out)
     + (miss ? `<div class="sm:col-span-2 text-[11px] text-slate-500 text-center">Es provisional: puede cambiar con los ${miss} partidos que faltan.</div>` : "");
 }
 
 /* fill every missing match of the league on screen with a random (realistic-ish) score */
-function nlRandomFill() {
-  const goals = () => [0,0,1,1,1,2,2,3,4][Math.floor(Math.random() * 9)];
-  NL_MATCHES.forEach(m => { if (m.L === nlLeague && !m.played && !nlPred[m.id]) nlPred[m.id] = [goals(), goals()]; });
-  nlSavePred();
-  renderNations();
-}
-function nlClearLeague() {
-  if (!confirm("¿Borrar tus resultados de la Liga " + nlLeague + "?")) return;
-  NL_MATCHES.forEach(m => { if (m.L === nlLeague) delete nlPred[m.id]; });
-  nlSavePred();
-  renderNations();
-}
-
 /* steppers, clear buttons and the league switcher (not team buttons, so they get their own listener) */
 document.addEventListener("click", (e) => {
   const st = e.target.closest("[data-nlstep]");
@@ -3884,15 +3865,11 @@ document.addEventListener("click", (e) => {
    Shared by "Liga de Naciones UEFA" (tables from scores) and "Inventa tu Liga de
    Naciones" (tables Diego ranks by hand): each passes its own outcome function,
    draw, picks and id prefix.
-   The real draws for the quarter-finals and play-offs happen after November and
-   their dates were not published yet, so each tab makes its own draw (following
-   the known rule: a group winner always meets a runner-up from another group,
-   and hosts the second leg). A draw is stored as group positions, so it keeps
-   working as the tables change. */
-const NLDKEY = "diegosWorldCup.nations2627.draw.v1";
+   "Liga de Naciones UEFA" uses the real draw (NL_REAL_DRAW, 20 Nov 2026); "Inventa" makes its own
+   practice draw with the same rule (a group winner meets a runner-up from another group and hosts
+   the second leg), because its tables are Diego's. A draw is stored as group positions. */
 const NLKKEY = "diegosWorldCup.nations2627.ko.v1";
 let nlDraw = null, nlKO = {};
-try { nlDraw = JSON.parse(localStorage.getItem(NLDKEY) || "null"); } catch(e) { nlDraw = null; }
 try { nlKO = JSON.parse(localStorage.getItem(NLKKEY) || "{}"); } catch(e) { nlKO = {}; }
 const nlSaveKO = () => localStorage.setItem(NLKKEY, JSON.stringify(nlKO));
 
@@ -3911,8 +3888,31 @@ function nlMakeDraw() {
   };
 }
 const nlDrawOk = (d) => d && d.qf && d.ab && d.bc;
-function nlNewDraw() { nlDraw = nlMakeDraw(); localStorage.setItem(NLDKEY, JSON.stringify(nlDraw)); }
-if (!nlDrawOk(nlDraw)) nlNewDraw();
+/* the real draw (UEFA, 20 Nov 2026). Quarter-finals in bracket order — the winners of the first two
+   meet in Semifinal 1, the last two in Semifinal 2 — as [runner-up (home first), group winner, real
+   number, dates]. Play-offs as [lower-league team (home first), higher-league team, dates]. */
+const NL_REAL_DRAW = {
+  qf: [["ESP", "FRA", 1, "Ida jue 25 mar 2027 en Valencia (Mestalla) · Vuelta dom 28 mar en Francia"],
+       ["NED", "POR", 3, "Ida sáb 27 mar 2027 en Países Bajos · Vuelta mar 30 mar en Portugal"],
+       ["NOR", "ENG", 2, "Ida sáb 27 mar 2027 en Noruega · Vuelta mar 30 mar en Inglaterra"],
+       ["BEL", "GER", 4, "Ida jue 25 mar 2027 en Bélgica · Vuelta dom 28 mar en Alemania"]],
+  ab: [["HUN", "SRB", "Ida jue 25 mar 2027 · Vuelta dom 28 mar"], ["BIH", "DEN", "Ida jue 25 mar 2027 · Vuelta dom 28 mar"],
+       ["IRL", "CRO", "Ida sáb 27 mar 2027 · Vuelta mar 30 mar"], ["SVN", "WAL", "Ida sáb 27 mar 2027 · Vuelta mar 30 mar"]],
+  bc: [["CYP", "MKD", "Ida jue 25 mar 2027 · Vuelta dom 28 mar"], ["BLR", "ISR", "Ida jue 25 mar 2027 · Vuelta dom 28 mar"],
+       ["FRO", "GEO", "Ida sáb 27 mar 2027 · Vuelta mar 30 mar"], ["EST", "ROU", "Ida sáb 27 mar 2027 · Vuelta mar 30 mar"]]
+};
+/* turn it into group positions of the final tables (the shape nlTies reads) */
+function nlDrawFromReal() {
+  const A = nlOutcome("A"), B = nlOutcome("B"), C = nlOutcome("C");
+  const grp = (out, pos, c) => out.tables.findIndex(t => t[pos] && t[pos].c === c);
+  const aSlots = [A.thirds[2], A.thirds[3], A.fourths[0], A.fourths[1]].map(r => r && r.c);
+  const d = { qf: NL_REAL_DRAW.qf.map(([r, w, n, when]) => [grp(A, 0, w), grp(A, 1, r), n, when]),
+              ab: [], bc: [], abWhen: [], bcWhen: [] };
+  NL_REAL_DRAW.ab.forEach(([b, a, when]) => { const k = aSlots.indexOf(a); d.ab[k] = grp(B, 1, b); d.abWhen[k] = when; });
+  NL_REAL_DRAW.bc.forEach(([c, b, when]) => { const k = grp(B, 3, b); d.bc[k] = grp(C, 1, c); d.bcWhen[k] = when; });
+  return d;
+}
+nlDraw = nlDrawFromReal();
 
 const NL_KO_LABEL = { qf1:"Cuarto 1", qf2:"Cuarto 2", qf3:"Cuarto 3", qf4:"Cuarto 4",
                       sf1:"Semifinal 1", sf2:"Semifinal 2", final:"Final", third:"3.er lugar" };
@@ -3923,21 +3923,23 @@ const nlC = (row) => row ? row.c : null;
 function nlTies(out = nlOutcome, draw = nlDraw, ko = nlKO, px = "nl") {
   const A = out("A"), B = out("B"), C = out("C");
   const ties = {};
-  draw.qf.forEach(([w, r], i) => {
+  draw.qf.forEach(([w, r, n, when], i) => {
     ties[px + "qf" + (i + 1)] = { id: px + "qf" + (i + 1), a: nlC(A.tables[r][1]), b: nlC(A.tables[w][0]),
-      la: "2.º Grupo A" + (r + 1), lb: "1.º Grupo A" + (w + 1),
-      when: "Ida 25–27 mar 2027 en casa del 2.º · Vuelta 28–30 mar en casa del 1.º" };
+      la: "2.º Grupo A" + (r + 1), lb: "1.º Grupo A" + (w + 1), name: n ? "Cuarto " + n : NL_KO_LABEL["qf" + (i + 1)],
+      when: when || "Ida 25–27 mar 2027 en casa del 2.º · Vuelta 28–30 mar en casa del 1.º" };
   });
   const win = (id) => { const t = ties[id], k = ko[id]; return t && t.a && t.b && (k === t.a || k === t.b) ? k : null; };
   const lose = (id) => { const w = win(id); return w ? (w === ties[id].a ? ties[id].b : ties[id].a) : null; };
   const from = (s, f1, f2, when, losers) => {
     ties[px + s] = { id: px + s, a: losers ? lose(px + f1) : win(px + f1), b: losers ? lose(px + f2) : win(px + f2),
-      la: (losers ? "Perdedor de " : "Ganador de ") + NL_KO_LABEL[f1], lb: (losers ? "Perdedor de " : "Ganador de ") + NL_KO_LABEL[f2], when };
+      la: (losers ? "Perdedor de " : "Ganador de ") + ties[px + f1].name, lb: (losers ? "Perdedor de " : "Ganador de ") + ties[px + f2].name,
+      name: NL_KO_LABEL[s], when };
   };
-  from("sf1", "qf1", "qf2", "9–10 de junio de 2027 · sede por decidir");
-  from("sf2", "qf3", "qf4", "9–10 de junio de 2027 · sede por decidir");
-  from("final", "sf1", "sf2", "13 de junio de 2027 · sede por decidir");
-  from("third", "sf1", "sf2", "13 de junio de 2027 · sede por decidir", true);
+  const where = draw.abWhen ? "en España o Francia" : "sede por decidir";
+  from("sf1", "qf1", "qf2", "9–10 de junio de 2027 · " + where);
+  from("sf2", "qf3", "qf4", "9–10 de junio de 2027 · " + where);
+  from("final", "sf1", "sf2", "13 de junio de 2027 · " + where);
+  from("third", "sf1", "sf2", "13 de junio de 2027 · " + where, true);
   /* League A play-off slots: the 2 worst 3.º and the 2 best 4.º */
   const aSlots = [[A.thirds[2], "3.º", "uno de los 2 peores 3.º"], [A.thirds[3], "3.º", "uno de los 2 peores 3.º"],
                   [A.fourths[0], "4.º", "uno de los 2 mejores 4.º"], [A.fourths[1], "4.º", "uno de los 2 mejores 4.º"]];
@@ -3945,13 +3947,13 @@ function nlTies(out = nlOutcome, draw = nlDraw, ko = nlKO, px = "nl") {
     const bg = draw.ab[k];
     ties[px + "ab" + (k + 1)] = { id: px + "ab" + (k + 1), a: nlC(B.tables[bg][1]), b: nlC(r),
       la: "Liga B · 2.º Grupo B" + (bg + 1), lb: "Liga A · " + (r ? pos + " Grupo A" + r.group : ph),
-      when: "Ida y vuelta · marzo 2027" };
+      when: (draw.abWhen && draw.abWhen[k]) || "Ida y vuelta · marzo 2027" };
   });
   for (let k = 0; k < 4; k++) {
     const cg = draw.bc[k];
     ties[px + "bc" + (k + 1)] = { id: px + "bc" + (k + 1), a: nlC(C.tables[cg][1]), b: nlC(B.tables[k][3]),
       la: "Liga C · 2.º Grupo C" + (cg + 1), lb: "Liga B · 4.º Grupo B" + (k + 1),
-      when: "Ida y vuelta · marzo 2027" };
+      when: (draw.bcWhen && draw.bcWhen[k]) || "Ida y vuelta · marzo 2027" };
   }
   return ties;
 }
@@ -4035,7 +4037,7 @@ function renderNextPhase(cfg) {
       const inner = document.createElement("div");
       inner.style.width = "100%";
       if (isFinal) inner.innerHTML = `<div class="text-center text-3xl mb-1">🏆</div>`;
-      inner.appendChild(nlTieCard(ties[px + k], NL_KO_LABEL[k], ko, attr));
+      inner.appendChild(nlTieCard(ties[px + k], ties[px + k].name, ko, attr));
       cell.appendChild(inner);
       el.appendChild(cell);
     });
@@ -4088,14 +4090,6 @@ const NL_CFG = { px: "nl", attr: "nlko", confetti: false,
 function renderNlNext() { renderNextPhase(NL_CFG); }
 function renderNations() { renderNlLeague(); renderNlNext(); }
 
-document.getElementById("nl-redraw").addEventListener("click", () => {
-  if (Object.keys(nlKO).length && !confirm("¿Sortear otra vez? Se borran tus ganadores de Cuartos, Final Four y play-offs.")) return;
-  nlNewDraw();
-  nlKO = {};
-  renderNations();
-});
-document.getElementById("nl-random").addEventListener("click", nlRandomFill);
-document.getElementById("nl-clear").addEventListener("click", nlClearLeague);
 
 /* ---------------- INVENTA TU LIGA DE NACIONES (tab 12) ---------------- */
 /* Same 54 teams and groups as "Liga de Naciones UEFA", but no scores: Diego taps
