@@ -1181,8 +1181,8 @@
     <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Álbum Panini · Mundial 2026 📒</h2>
     <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl mx-auto">
       Aquí están <b class="text-emerald-300" id="pwc-total-players">todos los jugadores</b> que <b>jugaron de verdad</b> el Mundial 2026,
-      selección por selección y grupo por grupo. Abre <b class="text-yellow-300">sobres</b>, pega tus estampas y junta las
-      <b>repetidas</b> para cambiarlas por las que te faltan. 👇
+      selección por selección y grupo por grupo. Abre <b class="text-yellow-300">sobres</b>, pega tus estampas y, cuando lleves
+      <b>50 sobres</b>, pide las que te faltan. 👇
     </p>
   </div>
   <div class="flex items-center justify-center gap-2 flex-wrap mt-3">
@@ -1196,14 +1196,16 @@
   <div class="glass rounded-3xl p-4">
     <div class="flex items-center justify-between gap-3 flex-wrap text-sm text-slate-300">
       <div>Tienes <b class="text-emerald-300" id="pwc-have">0</b> de <b id="pwc-all">0</b> estampas</div>
-      <div>🔁 Repetidas: <b class="text-amber-300" id="pwc-reps">0</b> · 🎁 Sobres abiertos: <b id="pwc-packs">0</b></div>
+      <div>🔁 Repetidas: <b class="text-amber-300" id="pwc-reps">0</b> · 🎁 Sobres abiertos: <b id="pwc-packs">0</b> · 📮 Pedidos: <b id="pwc-orders">0</b></div>
     </div>
     <div class="h-3 rounded-full bg-slate-800 mt-2 overflow-hidden"><div id="pwc-bar" class="h-full bg-gradient-to-r from-emerald-400 to-yellow-300" style="width:0%"></div></div>
     <div class="flex items-center justify-center gap-1.5 flex-wrap mt-4" id="pwc-pools"></div>
-    <div class="text-center mt-3">
-      <button id="pwc-open" class="px-6 py-3 rounded-2xl font-black text-slate-900 bg-gradient-to-r from-yellow-300 to-amber-400 hover:brightness-110 shadow-lg">🎁 Abrir un sobre (5 estampas)</button>
+    <div class="text-center mt-3" id="pwc-open-wrap">
+      <button id="pwc-open" class="px-6 py-3 rounded-2xl font-black text-slate-900 bg-gradient-to-r from-yellow-300 to-amber-400 hover:brightness-110 shadow-lg">🎁 Abrir un sobre (3 estampas)</button>
     </div>
-    <p class="text-center text-[11px] text-slate-400 mt-2">Con <b>2 repetidas</b> puedes pegar cualquier estampa que te falte: búscala en el álbum y toca <b>🔁 Cambiar</b>.</p>
+    <p class="text-center text-[11px] text-slate-400 mt-2">Cada sobre trae <b>3 estampas al azar</b> (pueden salir repetidas). Después de <b>50 sobres</b> puedes hacer
+      un <b>📮 pedido</b> de hasta <b>50 estampas que te falten</b>, y otro pedido cada <b>10 sobres</b> más.</p>
+    <div id="pwc-order" class="mt-3"></div>
     <div class="flex items-center justify-center gap-2 flex-wrap mt-3">
       <button id="pwc-backup" class="text-xs px-3 py-1.5 rounded-xl border border-slate-500/30 bg-slate-700/40 hover:bg-slate-700/60 text-slate-200">💾 Guardar copia</button>
       <button id="pwc-restore" class="text-xs px-3 py-1.5 rounded-xl border border-slate-500/30 bg-slate-700/40 hover:bg-slate-700/60 text-slate-200">📂 Recuperar copia</button>
@@ -1294,8 +1296,8 @@ const GROUPS = [
   { g:"D", teams:[["Estados Unidos",true],["Paraguay",true],["Australia",true],["Turquía",false]] },
   { g:"E", teams:[["Alemania",true],["Ecuador",true],["Costa de Marfil",true],["Curazao",false]] },
   { g:"F", teams:[["Países Bajos",true],["Japón",true],["Suecia",true],["Túnez",false]] },
-  { g:"G", teams:[["España",true],["Cabo Verde",true],["Uruguay",false],["Arabia Saudita",false]] },
-  { g:"H", teams:[["Bélgica",true],["Egipto",true],["Irán",false],["Nueva Zelanda",false]] },
+  { g:"G", teams:[["Bélgica",true],["Egipto",true],["Irán",false],["Nueva Zelanda",false]] },
+  { g:"H", teams:[["España",true],["Cabo Verde",true],["Uruguay",false],["Arabia Saudita",false]] },
   { g:"I", teams:[["Francia",true],["Noruega",true],["Senegal",true],["Irak",false]] },
   { g:"J", teams:[["Argentina",true],["Austria",true],["Argelia",true],["Jordania",false]] },
   { g:"K", teams:[["Portugal",true],["Colombia",true],["RD Congo",true],["Uzbekistán",false]] },
@@ -6155,43 +6157,63 @@ const pwcName = (c) => PWC_NAME[c];
 const pwcFlag = (c, size) => flag(PWC_NAME[c], size);
 
 const PWKEY = "diegosWorldCup.panini.wc2026.v1";
-let pwc = { have: {}, rep: {}, packs: 0 };
-try { const s = JSON.parse(localStorage.getItem(PWKEY) || "{}"); pwc = { have: s.have || {}, rep: s.rep || {}, packs: s.packs || 0 }; } catch (e) {}
+/* orderAt = packs opened when the last missing-sticker order was used (null = no order yet) */
+let pwc = { have: {}, rep: {}, packs: 0, orderAt: null, orders: 0 };
+try { const s = JSON.parse(localStorage.getItem(PWKEY) || "{}"); pwc = { have: s.have || {}, rep: s.rep || {}, packs: s.packs || 0,
+  orderAt: typeof s.orderAt === "number" ? s.orderAt : null, orders: s.orders || 0 }; } catch (e) {}
 const pwcSave = () => localStorage.setItem(PWKEY, JSON.stringify(pwc));
-let pwcMode = "play", pwcPool = "all", pwcGroup = "A", pwcTeam = "MEX", pwcLast = [];
+let pwcMode = "play", pwcPool = "all", pwcGroup = "A", pwcTeam = "MEX", pwcLast = [], pwcLastOrder = false;
+const PWC_PACK = 3, PWC_ORDER_AFTER = 50, PWC_ORDER_EVERY = 10, PWC_ORDER_SIZE = 50;
+let pwcPicking = false, pwcSel = [];   /* choosing the stickers of a missing-sticker order */
 
 const pwcRepCount = () => Object.values(pwc.rep).reduce((a, b) => a + b, 0);
 const pwcHas = (s) => pwcMode === "all" || !!pwc.have[s.id];
 const pwcCount = (list) => list.filter(s => pwc.have[s.id]).length;
 const pwcTeamDone = (c) => PWC_BY_TEAM[c].every(s => pwc.have[s.id]);
+const pwcMissing = () => PWC_ALL.length - pwcCount(PWC_ALL);
+const pwcOrderReadyAt = () => pwc.orderAt === null ? PWC_ORDER_AFTER : pwc.orderAt + PWC_ORDER_EVERY;
+const pwcOrderReady = () => pwcMissing() > 0 && pwc.packs >= pwcOrderReadyAt();
+const pwcOrderMax = () => Math.min(PWC_ORDER_SIZE, pwcMissing());
 
 function pwcOpen() {
+  if (pwcPicking) return;
   const pool = PWC_ALL.filter(s => pwcPool === "all" || s.g === pwcPool);
   const picks = [];
-  while (picks.length < 5) { const s = pool[Math.floor(Math.random() * pool.length)]; if (!picks.includes(s)) picks.push(s); }
+  while (picks.length < PWC_PACK) picks.push(pool[Math.floor(Math.random() * pool.length)]);
   const doneBefore = new Set(PWC_TEAMS.filter(t => pwcTeamDone(t.code)).map(t => t.code));
   pwcLast = picks.map(s => {
     const isNew = !pwc.have[s.id];
     if (isNew) pwc.have[s.id] = 1; else pwc.rep[s.id] = (pwc.rep[s.id] || 0) + 1;
     return { id: s.id, isNew };
   });
+  pwcLastOrder = false;
   pwc.packs++;
   pwcSave();
   pwcRender();
   if (picks.some(s => !doneBefore.has(s.team) && pwcTeamDone(s.team))) celebrate();
 }
 
-/* paste a missing sticker by giving 2 repetidas (the most repeated ones go first) */
-function pwcTrade(id) {
-  if (pwc.have[id] || pwcRepCount() < 2) return;
-  for (let k = 0; k < 2; k++) {
-    const top = Object.keys(pwc.rep).sort((a, b) => pwc.rep[b] - pwc.rep[a])[0];
-    if (--pwc.rep[top] <= 0) delete pwc.rep[top];
-  }
-  pwc.have[id] = 1;
+/* missing-sticker order: Diego taps up to 50 missing stickers in the album, then they all get pasted */
+function pwcOrderStart() { if (!pwcOrderReady()) return; pwcPicking = true; pwcSel = []; pwcRender(); }
+function pwcOrderCancel() { pwcPicking = false; pwcSel = []; pwcRender(); }
+function pwcOrderToggle(id) {
+  if (!pwcPicking || pwc.have[id] || !PWC_BY_ID[id]) return;
+  const i = pwcSel.indexOf(id);
+  if (i >= 0) pwcSel.splice(i, 1); else if (pwcSel.length < pwcOrderMax()) pwcSel.push(id);
+  pwcRender();
+}
+function pwcOrderConfirm() {
+  if (!pwcPicking || !pwcSel.length) return false;
+  if (pwcSel.length < pwcOrderMax() && !confirm(`Elegiste ${pwcSel.length} de ${pwcOrderMax()} estampas. ¿Pedir solo esas? (El siguiente pedido será en ${PWC_ORDER_EVERY} sobres.)`)) return false;
+  const doneBefore = new Set(PWC_TEAMS.filter(t => pwcTeamDone(t.code)).map(t => t.code));
+  pwcSel.forEach(id => { pwc.have[id] = 1; });
+  pwcLast = pwcSel.map(id => ({ id, isNew: true })); pwcLastOrder = true;
+  pwc.orders++; pwc.orderAt = pwc.packs;
+  pwcPicking = false; pwcSel = [];
   pwcSave();
   pwcRender();
-  if (pwcTeamDone(PWC_BY_ID[id].team)) celebrate();
+  if (PWC_TEAMS.some(t => !doneBefore.has(t.code) && pwcTeamDone(t.code))) celebrate();
+  return true;
 }
 
 function pwcGoTo(code) { pwcGroup = PWC_TEAMS.find(x => x.code === code).g; pwcTeam = code; }
@@ -6219,12 +6241,12 @@ function pwcStickerHtml(s, tag = "", anim = "") {
 }
 
 function pwcMissingHtml(s) {
-  const canTrade = pwcRepCount() >= 2;
+  const sel = pwcPicking && pwcSel.includes(s.id);
   const label = s.kind === "team" ? `<div class="text-[11px] font-bold">Bandera</div><div class="text-[10px]">${pwcName(s.team)}</div>`
     : `<div class="text-2xl font-black text-slate-500">${s.num}</div><div class="text-[10px] font-bold leading-tight">${s.name}</div>
        <div class="text-[9px]">${PNI_POS[s.pos]}</div>`;
-  return `<div class="pni-miss"><div class="text-[10px] font-black text-slate-500">${s.team} ${s.n}</div>${label}
-    ${canTrade ? `<button data-pwctrade="${s.id}" class="mt-1 text-[10px] px-2 py-1 rounded-lg bg-amber-400/90 text-slate-900 font-black hover:brightness-110">🔁 Cambiar</button>` : ""}</div>`;
+  return `<div class="pni-miss" ${sel ? 'style="border-color:#34d399;border-style:solid;background:rgba(16,185,129,.18)"' : ""}><div class="text-[10px] font-black text-slate-500">${s.team} ${s.n}</div>${label}
+    ${pwcPicking ? `<button data-pwcpick="${s.id}" class="mt-1 text-[10px] px-2 py-1 rounded-lg font-black hover:brightness-110 ${sel ? "bg-emerald-400 text-slate-900" : "bg-amber-400/90 text-slate-900"}">${sel ? "✓ Pedida" : "📮 Pedir"}</button>` : ""}</div>`;
 }
 
 function pwcPageHtml(code) {
@@ -6263,14 +6285,27 @@ function pwcRender() {
   document.getElementById("pwc-all").textContent = PWC_ALL.length.toLocaleString("es-MX");
   document.getElementById("pwc-reps").textContent = pwcRepCount();
   document.getElementById("pwc-packs").textContent = pwc.packs;
+  document.getElementById("pwc-orders").textContent = pwc.orders;
+  document.getElementById("pwc-open-wrap").classList.toggle("hidden", pwcPicking);
+  const btn = "px-4 py-2 rounded-xl font-black text-sm hover:brightness-110";
+  document.getElementById("pwc-order").innerHTML = pwcMissing() === 0 ? ""
+    : pwcPicking ? `<div class="rounded-2xl border border-emerald-400/40 bg-emerald-500/10 p-3 text-center">
+        <div class="text-sm text-slate-200">📮 <b>Tu pedido:</b> elegidas <b class="text-emerald-300" id="pwc-sel">${pwcSel.length}</b> de ${pwcOrderMax()}.
+          Busca abajo las estampas que te faltan y toca <b>📮 Pedir</b>.</div>
+        <div class="flex items-center justify-center gap-2 flex-wrap mt-2">
+          <button id="pwc-order-ok" class="${btn} bg-emerald-400 text-slate-900 ${pwcSel.length ? "" : "opacity-40"}">✅ Recibir mi pedido</button>
+          <button id="pwc-order-cancel" class="${btn} bg-slate-700/60 text-slate-200 border border-slate-500/30">Cancelar</button></div></div>`
+    : pwcOrderReady() ? `<div class="text-center"><button id="pwc-order-start" class="${btn} bg-emerald-400 text-slate-900">📮 Pedir estampas que me faltan (hasta ${pwcOrderMax()})</button></div>`
+    : `<p class="text-center text-xs text-slate-400">📮 Tu ${pwc.orders ? "siguiente pedido" : "pedido de estampas"} se abre en
+        <b class="text-amber-300">${pwcOrderReadyAt() - pwc.packs}</b> ${pwcOrderReadyAt() - pwc.packs === 1 ? "sobre" : "sobres"} más.</p>`;
   document.getElementById("pwc-bar").style.width = (100 * have / PWC_ALL.length).toFixed(1) + "%";
   document.getElementById("pwc-pools").innerHTML = `<span class="text-xs text-slate-400 mr-1">Sobre de:</span>` +
     pwcChip("data-pwcpool", "all", pwcPool === "all", "Todos los grupos", true) +
     PWC_GROUPS.map(gr => pwcChip("data-pwcpool", gr.g, pwcPool === gr.g, gr.g, true)).join("");
-  document.getElementById("pwc-pack").innerHTML = pwcLast.length
-    ? `<div class="text-center text-xs text-slate-400 mb-2">Tu sobre (toca una estampa para ir a su página):</div>
-       <div class="grid grid-cols-3 sm:grid-cols-5 gap-3 max-w-3xl mx-auto">${pwcLast.map((x, i) =>
-         pwcStickerHtml(PWC_BY_ID[x.id], x.isNew ? "new" : "rep", "pni-in").replace('class="pni-st', `style="animation-delay:${i * 0.12}s" class="pni-st`)).join("")}</div>`
+  document.getElementById("pwc-pack").innerHTML = pwcLast.length && !pwcPicking
+    ? `<div class="text-center text-xs text-slate-400 mb-2">${pwcLastOrder ? `📮 ¡Llegó tu pedido! ${pwcLast.length} estampas nuevas` : "Tu sobre"} (toca una estampa para ir a su página):</div>
+       <div class="grid grid-cols-3 ${pwcLastOrder ? "sm:grid-cols-5 max-w-3xl" : "max-w-md"} gap-3 mx-auto">${pwcLast.map((x, i) =>
+         pwcStickerHtml(PWC_BY_ID[x.id], x.isNew ? "new" : "rep", "pni-in").replace('class="pni-st', `style="animation-delay:${Math.min(i, 10) * 0.12}s" class="pni-st`)).join("")}</div>`
     : "";
   const prog = (list) => play ? `<span class="text-[10px] opacity-70">${pwcCount(list)}/${list.length}</span>` : "";
   document.getElementById("pwc-groups").innerHTML = PWC_GROUPS.map(gr =>
@@ -6286,7 +6321,7 @@ const pwcMsg = (t) => { document.getElementById("pwc-backup-msg").textContent = 
 function pwcBackup() {
   const today = new Date().toISOString().slice(0, 10);
   const data = { app: "diegos-world-cup", album: "panini-mundial-2026", saved: new Date().toISOString(),
-    have: pwc.have, rep: pwc.rep, packs: pwc.packs };
+    have: pwc.have, rep: pwc.rep, packs: pwc.packs, orderAt: pwc.orderAt, orders: pwc.orders };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
   a.download = "album-mundial-2026-diego-" + today + ".json";
@@ -6305,8 +6340,10 @@ function pwcRestoreText(text) {
   Object.keys(d.rep || {}).forEach(id => { const n = Math.floor(+d.rep[id]); if (PWC_BY_ID[id] && n > 0) rep[id] = n; });
   const n = Object.keys(have).length;
   if (!confirm(`La copia tiene ${n} estampas (tu álbum ahora tiene ${pwcCount(PWC_ALL)}). ¿Cambiar tu álbum por la copia?`)) return false;
-  pwc = { have, rep, packs: Math.max(0, Math.floor(+d.packs) || 0) };
-  pwcLast = [];
+  const packs = Math.max(0, Math.floor(+d.packs) || 0);
+  pwc = { have, rep, packs, orderAt: typeof d.orderAt === "number" ? Math.min(packs, Math.max(0, Math.floor(d.orderAt))) : null,
+    orders: Math.max(0, Math.floor(+d.orders) || 0) };
+  pwcLast = []; pwcPicking = false; pwcSel = [];
   pwcSave(); pwcRender();
   pwcMsg(`📂 ¡Listo! Recuperaste tu álbum con ${n} estampas.`);
   return true;
@@ -6320,8 +6357,11 @@ document.getElementById("pwc-file").addEventListener("change", (e) => {
 });
 document.getElementById("pwc-open").addEventListener("click", pwcOpen);
 document.addEventListener("click", (e) => {
-  const tr = e.target.closest("[data-pwctrade]");
-  if (tr) { pwcTrade(tr.dataset.pwctrade); return; }
+  const pk = e.target.closest("[data-pwcpick]");
+  if (pk) { pwcOrderToggle(pk.dataset.pwcpick); return; }
+  if (e.target.closest("#pwc-order-start")) { pwcOrderStart(); return; }
+  if (e.target.closest("#pwc-order-ok")) { pwcOrderConfirm(); return; }
+  if (e.target.closest("#pwc-order-cancel")) { pwcOrderCancel(); return; }
   const md = e.target.closest("[data-pwcmode]");
   if (md) { pwcMode = md.dataset.pwcmode; pwcRender(); return; }
   const po = e.target.closest("[data-pwcpool]");
@@ -6462,7 +6502,7 @@ document.getElementById("reset-all").addEventListener("click", () => {
   else if (WM[activeTab]) { WM[activeTab].reset(); }
   else if (activeTab === "inl") { inlStand = {}; inlBest3 = []; inlBest4 = []; inlKO = {}; renderInventaNations(); }
   else if (activeTab === "pni") { pni = { have: {}, rep: {}, packs: 0 }; pniLast = []; pniSave(); pniRender(); }
-  else if (activeTab === "pwc") { pwc = { have: {}, rep: {}, packs: 0 }; pwcLast = []; pwcSave(); pwcRender(); }
+  else if (activeTab === "pwc") { pwc = { have: {}, rep: {}, packs: 0, orderAt: null, orders: 0 }; pwcLast = []; pwcPicking = false; pwcSel = []; pwcSave(); pwcRender(); }
   else { picks = {}; render(); }
 });
 
